@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema Donaciones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/principal_styles.css">
+</head>
+
+<body class="bg-light">
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <nav class="sidebar" style="width: 260px; flex-shrink: 0;">
+            <!-- Usuario -->
+            <div class="usuario">
+                <div class="d-flex align-items-center">
+                    <div class="usuario-avatar">❤️</div>
+                    <div>
+                        <p class="usuario-nombre mb-0">Juan Pérez</p>
+                        <p class="usuario-tipo mb-0">Donante</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Opciones Menu -->
+            <div class="opciones">
+                <a href="dashboard.html" class="opcion">📈 Dashboard</a>
+                <a href="donar_donante.html" class="opcion">🛒 Donar</a>
+                <a href="donaciones.html" class="opcion">📋 Historial</a>
+                <a href="mensaje.html" class="opcion">💬 Mensajes</a>
+            </div>
+
+            <!-- Cerrar Sesión -->
+            <button class="btn-salir"><a href="../principal_html/index.html" style="text-decoration: none; color: #4CAF50;">🚪 Cerrar Sesión</a></button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="contenido">
+            <div class="titulo-seccion">
+                <h1>Dashboard</h1>
+                <div class="linea-verde"></div>
+            </div>
+
+            <!-- Estadísticas -->
+            <div class="row mb-4 g-3">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card card-estadistica h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="mb-0 text-muted">Total Entregas</h6>
+                                <span class="fs-5">📦</span>
+                            </div>
+                            <div class="valor fs-3 fw-bold mb-2">8</div>
+                            <p class="mb-0 small text-muted">entregas realizadas</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card card-estadistica h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="mb-0 text-muted">Total Productos</h6>
+                                <span class="fs-5">❤️</span>
+                            </div>
+                            <div class="valor fs-3 fw-bold mb-2">142</div>
+                            <p class="mb-0 small text-muted">productos donados</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card card-estadistica h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="mb-0 text-muted">Asociaciones</h6>
+                                <span class="fs-5">👥</span>
+                            </div>
+                            <div class="valor fs-3 fw-bold mb-2">4</div>
+                            <p class="mb-0 small text-muted">organizaciones apoyadas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficos -->
+            <div class="row mb-4 g-3">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="card-title mb-3 fw-700">Evolución Mensual de Donaciones</h6>
+                            <img src="../../imagenes/diagramabarras_dashboard.png" alt="Gráfico de evolución mensual" class="img-fluid rounded" style="height: 250px; width: 100%; object-fit: cover;">
+                            <p class="text-center small text-muted mt-2 mb-0">Gráfico de evolución mensual</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="card-title mb-3 fw-700">Distribución por Asociación</h6>
+                            <img src="../../imagenes/diagramabarra2_dashboard.png" alt="Gráfico de distribución" class="img-fluid rounded" style="height: 250px; width: 100%; object-fit: cover;">
+                            <p class="text-center small text-muted mt-2 mb-0">Distribución por asociación</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campañas Destacadas -->
+            <div class="mb-4">
+                <div class="titulo-seccion mb-3">
+                    <h2>Campañas Destacadas</h2>
+                    <div class="linea-verde"></div>
+                </div>
+
+                <div class="row g-3">
+                    <!-- Campaña 1 -->
+                    <div class="col-lg-6">
+                        <div class="card border-0 h-100" style="background-color: rgba(244, 67, 54, 0.08);">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title mb-0">Emergencia Alimentaria - Canto Grande</h5>
+                                    <span class="badge badge-prioridad" style="background-color: #f44336; color: white;">Crítico</span>
+                                </div>
+                                <p class="text-muted small mb-3">Familias afectadas por las lluvias necesitan alimentos básicos urgentemente</p>
+
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between small mb-2 fw-600">
+                                        <span>Recaudación</span>
+                                        <span>84.0% completado</span>
+                                    </div>
+                                    <div class="barra-progreso">
+                                        <div class="fill" style="width: 84%"></div>
+                                    </div>
+                                    <p class="small text-muted mt-2 mb-0">+ 120 beneficiarios</p>
+                                </div>
+
+                                <hr class="my-3">
+
+                                <h6 class="mb-2">Necesidades Específicas</h6>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between small mb-2">
+                                        <span>Arroz</span>
+                                        <span class="text-muted">145 / 200 kg</span>
+                                    </div>
+                                    <div class="barra-progreso">
+                                        <div class="fill" style="width: 72%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between small mb-2">
+                                        <span>Fideos</span>
+                                        <span class="text-muted">89 / 150 kg</span>
+                                    </div>
+                                    <div class="barra-progreso">
+                                        <div class="fill" style="width: 59%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between small mb-2">
+                                        <span>Aceite Vegetal</span>
+                                        <span class="text-muted">32 / 80 litros</span>
+                                    </div>
+                                    <div class="barra-progreso">
+                                        <div class="fill" style="width: 40%"></div>
+                                    </div>
+                                </div>
+
+                                <hr class="my-3">
+
+                                <button class="btn btn-verde w-100 btn-sm">Apoyar Campaña</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Campaña 2 -->
+                    <div class="col-lg-6">
+                        <div class="card border-0 h-100" style="background-color: rgba(255, 193, 7, 0.08);">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title mb-0">Nutrición Infantil - Vaso de Leche</h5>
+                                    <span class="badge badge-prioridad" style="background-color: #ffc107; color: #333;">Alto</span>
+                                </div>
+                                <p class="text-muted small mb-3">Campaña para asegurar la nutrición de niños menores de 6 años</p>
+
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between small mb-2 fw-600">
+                                        <span>Recaudación</span>
+                                        <span>60.0% completado</span>
+                                    </div>
+                                    <div class="barra-progreso">
+                                        <div class="fill" style="width: 60%"></div>
+                                    </div>
+                                    <p class="small text-muted mt-2 mb-0">+ 85 beneficiarios</p>
+                                </div>
+
+                                <hr class="my-3">
+
+                                <h6 class="mb-2">Necesidades Específicas</h6>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between small mb-2">
+                                        <span>Leche Evaporada</span>
+                                        <span class="text-muted">180 / 300 latas</span>
+                                    </div>
+                                    <div class="barra-progreso">
+                                        <div class="fill" style="width: 60%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between small mb-2">
+                                        <span>Avena</span>
+                                        <span class="text-muted">28 / 50 kg</span>
+                                    </div>
+                                    <div class="barra-progreso">
+                                        <div class="fill" style="width: 56%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between small mb-2">
+                                        <span>Quínua</span>
+                                        <span class="text-muted">15 / 40 kg</span>
+                                    </div>
+                                    <div class="barra-progreso">
+                                        <div class="fill" style="width: 37%"></div>
+                                    </div>
+                                </div>
+
+                                <hr class="my-3">
+
+                                <button class="btn btn-verde w-100 btn-sm">Apoyar Campaña</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mis Últimas Donaciones -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="titulo-seccion mb-0">
+                        <h2>Mis Últimas Donaciones</h2>
+                        <div class="linea-verde"></div>
+                    </div>
+                    <button class="btn btn-outline-secondary btn-sm d-none d-md-block">Ver Historial Completo</button>
+                </div>
+
+                <!-- Donación 1 -->
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="flex-grow-1">
+                                <h5 class="card-title mb-1">Vaso de Leche Canto Grande</h5>
+                                <p class="text-muted small mb-0">📍 Zona 1 - Canto Grande</p>
+                            </div>
+                            <span class="badge" style="background-color: var(--primary-green); color: white;">Entregado</span>
+                        </div>
+
+                        <div class="row mb-3 text-center g-2">
+                            <div class="col-md-4">
+                                <div class="fw-bold">35</div>
+                                <div class="small text-muted">unidades</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="fw-bold" style="color: #ff9800;">S/ 70.00</div>
+                                <div class="small text-muted">donado</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="fw-bold">15 Oct 2025</div>
+                                <div class="small text-muted">entrega</div>
+                            </div>
+                        </div>
+
+                        <hr class="my-2">
+
+                        <div class="small">
+                            <strong>Productos donados:</strong>
+                            <div class="d-flex gap-2 flex-wrap mt-2">
+                                <span class="badge bg-light text-dark">Leche Evaporada (10 latas)</span>
+                                <span class="badge bg-light text-dark">Pan Francés (20 unidades)</span>
+                                <span class="badge bg-light text-dark">Azúcar (5 kg)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Donación 2 -->
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="flex-grow-1">
+                                <h5 class="card-title mb-1">Comedor Esperanza</h5>
+                                <p class="text-muted small mb-0">📍 Zona 1 - Canto Grande</p>
+                            </div>
+                            <span class="badge" style="background-color: var(--primary-green); color: white;">Entregado</span>
+                        </div>
+
+                        <div class="row mb-3 text-center g-2">
+                            <div class="col-md-4">
+                                <div class="fw-bold">38</div>
+                                <div class="small text-muted">unidades</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="fw-bold" style="color: #ff9800;">S/ 178.00</div>
+                                <div class="small text-muted">donado</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="fw-bold">12 Oct 2025</div>
+                                <div class="small text-muted">entrega</div>
+                            </div>
+                        </div>
+
+                        <hr class="my-2">
+
+                        <div class="small">
+                            <strong>Productos donados:</strong>
+                            <div class="d-flex gap-2 flex-wrap mt-2">
+                                <span class="badge bg-light text-dark">Avena (18 kg)</span>
+                                <span class="badge bg-light text-dark">Fríjoles (10 kg)</span>
+                                <span class="badge bg-light text-dark">Aceite Vegetal (5 litros)</span>
+                                <span class="badge bg-light text-dark">+1 más</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Donación 3 -->
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="flex-grow-1">
+                                <h5 class="card-title mb-1">Olla Común San Juan</h5>
+                                <p class="text-muted small mb-0">📍 Zona 1 - Canto Grande</p>
+                            </div>
+                            <span class="badge bg-info text-white">En camino</span>
+                        </div>
+
+                        <div class="row mb-3 text-center g-2">
+                            <div class="col-md-4">
+                                <div class="fw-bold">33</div>
+                                <div class="small text-muted">unidades</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="fw-bold" style="color: #ff9800;">S/ 89.60</div>
+                                <div class="small text-muted">donado</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="fw-bold">10 Oct 2025</div>
+                                <div class="small text-muted">entrega</div>
+                            </div>
+                        </div>
+
+                        <hr class="my-2">
+
+                        <div class="small">
+                            <strong>Productos donados:</strong>
+                            <div class="d-flex gap-2 flex-wrap mt-2">
+                                <span class="badge bg-light text-dark">Papa (20 kg)</span>
+                                <span class="badge bg-light text-dark">Cebolla (8 kg)</span>
+                                <span class="badge bg-light text-dark">Zanahoria (5 kg)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agradecimiento -->
+                <div class="agradecimiento">
+                    <div class="d-flex align-items-center justify-content-between flex-column flex-md-row gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div style="font-size: 40px;">❤️</div>
+                            <div>
+                                <h6 class="mb-1">Gracias por tu solidaridad</h6>
+                                <p class="mb-0 small">Has impactado positivamente a 4 asociaciones</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm fw-bold"><a href="donar_donante.html" style="text-decoration: none; color: #000;">Donar Ahora</a></button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+
+</html>

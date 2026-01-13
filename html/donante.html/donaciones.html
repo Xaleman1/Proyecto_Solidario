@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Historial de Donaciones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/principal_styles.css">
+</head>
+
+<body>
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <nav class="sidebar" style="width: 260px; flex-shrink: 0;">
+            <!-- Usuario -->
+            <div class="usuario">
+                <div class="d-flex align-items-center">
+                    <div class="usuario-avatar">❤️</div>
+                    <div>
+                        <p class="usuario-nombre mb-0">Juan Pérez</p>
+                        <p class="usuario-tipo mb-0">Donante</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Opciones Menu -->
+            <div class="opciones">
+                <a href="dashboard.html" class="opcion">📈 Dashboard</a>
+                <a href="donar_donante.html" class="opcion">🛒 Donar</a>
+                <a href="donaciones.html" class="opcion activa">📋 Historial</a>
+                <a href="mensaje.html" class="opcion">💬 Mensajes</a>
+            </div>
+
+            <!-- Cerrar Sesión -->
+            <button class="btn-salir"><a href="../principal_html/index.html"
+                    style="text-decoration: none; color: #4CAF50;">🚪 Cerrar Sesión</a></button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="contenido">
+            <div class="titulo-seccion">
+                <h2>Historial de Donaciones</h2>
+                <div class="linea-verde"></div>
+            </div>
+
+            <!-- DONATION CARDS - Se cargan dinámicamente desde localStorage -->
+            <section>
+                <!-- Las donaciones se cargarán aquí automáticamente -->
+            </section>
+        </main>
+    </div>
+
+    <script src="../../js/donaciones.js"></script>
+</body>
+
+</html>

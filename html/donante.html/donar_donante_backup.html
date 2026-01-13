@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donar - Cariño Solidario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/principal_styles.css">
+</head>
+
+<body>
+    <!-- BARRA DE NAVEGACIÓN (IGUAL AL DASHBOARD) -->
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <nav class="sidebar" style="width: 260px; flex-shrink: 0;">
+            <!-- Usuario -->
+            <div class="usuario">
+                <div class="d-flex align-items-center">
+                    <div class="usuario-avatar">❤️</div>
+                    <div>
+                        <p class="usuario-nombre mb-0">Juan Pérez</p>
+                        <p class="usuario-tipo mb-0">Donante</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Opciones Menu -->
+            <div class="opciones">
+                <a href="dashboard.html" class="opcion">📈 Dashboard</a>
+                <a href="donar_donante.html" class="opcion activa">🛒 Donar</a>
+                <a href="donaciones.html" class="opcion">📋 Historial</a>
+                <a href="mensaje.html" class="opcion">💬 Mensajes</a>
+            </div>
+
+            <!-- Cerrar Sesión -->
+            <button class="btn-salir"><a href="../principal_html/index.html"
+                    style="text-decoration: none; color: #4CAF50;">🚪 Cerrar Sesión</a></button>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="imagen-zona">
+            <img src="../../imagenes/comedor2.png" alt="Zona Las Flores"
+                style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="contenido-zona">
+            <h4>Zona 4 - Las Flores</h4>
+            <div class="dias-sin-ayuda">Última donación: hace 7 días</div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Zona 3 -->
+    <div class="col-lg-4 col-md-6">
+        <div class="zona-item">
+            <div class="prioridad-texto">Alta prioridad</div>
+            <div class="imagen-zona">
+                <img src="../../imagenes/comedor3.png" alt="Zona Bayóvar"
+                    style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="contenido-zona">
+                <h4>Zona 6 - Bayóvar</h4>
+                <div class="dias-sin-ayuda">Última donación: hace 6 días</div>
+            </div>
+        </div>
+    </div>
+    </div>
+    </section>
+
+    <!-- FORMULARIO DE DONACIÓN -->
+    <section class="mb-5">
+        <div class="titulo-seccion mb-4">
+            <h2>Formulario de Donación</h2>
+            <p class="descripcion-seccion">Completa el formulario para realizar tu donación</p>
+        </div>
+
+        <form id="formularioDonacion" class="card p-4">
+            <!-- PASO 1: SELECCIONA LA ZONA -->
+            <div class="mb-5">
+                <div class="d-flex align-items-center mb-4 pb-3" style="border-bottom: 2px solid #e0e0e0;">
+                    <div class="numero-paso">1</div>
+                    <h5 class="mb-0">Selecciona la Zona</h5>
+                </div>
+
+                <div class="row g-3">
+                    <!-- Zona 1: Canto Grande -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input zona-radio" type="radio" value="zona1" id="zona-1"
+                                        name="zona" data-nombre="Zona 1 - Canto Grande" data-prioridad="alta" required>
+                                    <label class="form-check-label fw-bold" for="zona-1">
+                                        📍 Zona 1 - Canto Grande
+                                    </label>
+                                    <span class="badge bg-danger ms-2">Alta Prioridad</span>
+                                </div>
+                                <div class="imagen-producto mb-2">
+                                    <img src="../../imagenes/comedor1_sjl.png" alt="Canto Grande"
+                                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                                </div>
+                                <p class="mb-1"><small class="text-muted">⏱️ Última donación: hace 5
+                                        días</small></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Zona 2: Zárate -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input zona-radio" type="radio" value="zona2" id="zona-2"
+                                        name="zona" data-nombre="Zona 2 - Zárate" data-prioridad="alta" required>
+                                    <label class="form-check-label fw-bold" for="zona-2">
+                                        📍 Zona 2 - Zárate
+                                    </label>
+                                    <span class="badge bg-danger ms-2">Alta Prioridad</span>
+                                </div>
+                                <div class="imagen-producto mb-2">
+                                    <img src="../../imagenes/comedor5.png" alt="Zárate"
+                                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                                </div>
+                                <p class="mb-1"><small class="text-muted">⏱️ Última donación: hace 2
+                                        días</small></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Zona 3: Canto Rey -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input zona-radio" type="radio" value="zona3" id="zona-3"
+                                        name="zona" data-nombre="Zona 3 - Canto Rey" data-prioridad="baja" required>
+                                    <label class="form-check-label fw-bold" for="zona-3">
+                                        📍 Zona 3 - Canto Rey
+                                    </label>
+                                    <span class="badge bg-success ms-2">Baja Prioridad</span>
+                                </div>
+                                <div class="imagen-producto mb-2">
+                                    <img src="../../imagenes/comedor6.png" alt="Canto Rey"
+                                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                                </div>
+                                <p class="mb-1"><small class="text-muted">⏱️ Última donación: hace 3
+                                        días</small></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Zona 4: Las Flores -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input zona-radio" type="radio" value="zona4" id="zona-4"
+                                        name="zona" data-nombre="Zona 4 - Las Flores" data-prioridad="alta" required>
+                                    <label class="form-check-label fw-bold" for="zona-4">
+                                        📍 Zona 4 - Las Flores
+                                    </label>
+                                    <span class="badge bg-danger ms-2">Alta Prioridad</span>
+                                </div>
+                                <div class="imagen-producto mb-2">
+                                    <img src="../../imagenes/comedor2.png" alt="Las Flores"
+                                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                                </div>
+                                <p class="mb-1"><small class="text-muted">⏱️ Última donación: hace 7
+                                        días</small></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Zona 5: Mariscal Cáceres -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input zona-radio" type="radio" value="zona5" id="zona-5"
+                                        name="zona" data-nombre="Zona 5 - Mariscal Cáceres" data-proridad="alta"
+                                        required>
+                                    <label class="form-check-label fw-bold" for="zona-5">
+                                        📍 Zona 5 - Mariscal Cáceres
+                                    </label>
+                                    <span class="badge bg-danger ms-2">Alta Prioridad</span>
+                                </div>
+                                <div class="imagen-producto mb-2">
+                                    <img src="../../imagenes/comedor4.png" alt="Mariscal Cáceres"
+                                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                                </div>
+                                <p class="mb-1"><small class="text-muted">⏱️ Última donación: hace 1 día</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Zona 6: Bayóvar -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input zona-radio" type="radio" value="zona6" id="zona-6"
+                                        name="zona" data-nombre="Zona 6 - Bayóvar" data-prioridad="baja" required>
+                                    <label class="form-check-label fw-bold" for="zona-6">
+                                        📍 Zona 6 - Bayóvar
+                                    </label>
+                                    <span class="badge bg-success ms-2">Baja Prioridad</span>
+                                </div>
+                                <div class="imagen-producto mb-2">
+                                    <img src="../../imagenes/comedor3.png" alt="Bayóvar"
+                                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                                </div>
+                                <p class="mb-1"><small class="text-muted">⏱️ Última donación: hace 6
+                                        días</small></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-text mt-3">Las zonas de alta prioridad no han recibido donaciones recientemente
+                </div>
+            </div>
+
+            <!-- PASO 2: SELECCIONA LA ASOCIACIÓN -->
+            <div class="mb-5">
+                <div class="d-flex align-items-center mb-4 pb-3" style="border-bottom: 2px solid #e0e0e0;">
+                    <div class="numero-paso">2</div>
+                    <h5 class="mb-0">Selecciona la Asociación</h5>
+                </div>
+
+                <div class="mb-3">
+                    <label for="selectAsociacion" class="form-label fw-bold">Asociación Beneficiaria *</label>
+                    <select class="form-select form-select-lg" id="selectAsociacion" name="asociacion" required>
+                        <option value="" selected disabled>-- Selecciona una asociación --</option>
+                        <option value="vaso-leche">Vaso de Leche Las Flores (80 beneficiarios - 79/140
+                            productos)</option>
+                        <option value="comedor-popular">Comedor Popular Las Flores (60 beneficiarios - 130/130
+                            productos)</option>
+                    </select>
+                    <div id="infoAsociacion" class="alert alert-info mt-3" style="display: none;">
+                        <strong>Información:</strong> <span id="textoInfoAsociacion"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASO 3: SELECCIONA LOS PRODUCTOS -->
+            <div class="mb-4">
+                <div class="d-flex align-items-center mb-4 pb-3" style="border-bottom: 2px solid #e0e0e0;">
+                    <div class="numero-paso">3</div>
+                    <h5 class="mb-0">Selecciona los Productos a Donar</h5>
+                </div>
+
+                <div class="row g-3">
+                    <!-- Producto 1: Arroz -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input producto-checkbox" type="checkbox" value="arroz"
+                                        id="producto-arroz" name="productos[]" data-precio="3.50" data-nombre="Arroz">
+                                    <label class="form-check-label fw-bold" for="producto-arroz">
+                                        🌾 Arroz
+                                    </label>
+                                </div>
+                                <div class="imagen-producto mb-2">
+                                    <img src="../../imagenes/arroz.png" alt="Arroz"
+                                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                                </div>
+                                <p class="mb-2"><strong>Precio:</strong> S/ 3.50 por kg</p>
+                                <p class="mb-2"><small class="text-muted">Categoría: Abarrotes</small></p>
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text">Cantidad (kg)</span>
+                                    <input type="number" class="form-control cantidad-input" id="cantidad-arroz"
+                                        name="cantidad-arroz" min="0" max="3" value="0" step="1" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Producto 2: Fideos -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input producto-checkbox" type="checkbox" value="fideos"
+                                        id="producto-fideos" name="productos[]" data-precio="2.80" data-nombre="Fideos">
+                                    <label class="form-check-label fw-bold" for="producto-fideos">
+                                        🍝 Fideos
+                                    </label>
+                                </div>
+                                <div class="imagen-producto mb-2">
+                                    <img src="../../imagenes/fideo.png" alt="Fideos"
+                                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                                </div>
+                                <p class="mb-2"><strong>Precio:</strong> S/ 2.80 por kg</p>
+                                <p class="mb-2"><small class="text-muted">Categoría: Abarrotes</small></p>
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text">Cantidad (kg)</span>
+                                    <input type="number" class="form-control cantidad-input" id="cantidad-fideos"
+                                        name="cantidad-fideos" min="0" max="50" value="0" step="0.5" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Producto 3: Aceite Vegetal -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input producto-checkbox" type="checkbox" value="aceite"
+                                        id="producto-aceite" name="productos[]" data-precio="9.50"
+                                        data-nombre="Aceite Vegetal">
+                                    <label class="form-check-label fw-bold" for="producto-aceite">
+                                        🛢️ Aceite Vegetal
+                                    </label>
+                                </div>
+                                <div class="imagen-producto mb-2">
+                                    <img src="../../imagenes/aceite.png" alt="Aceite"
+                                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                                </div>
+                                <p class="mb-2"><strong>Precio:</strong> S/ 9.50 por litro</p>
+                                <p class="mb-2"><small class="text-muted">Categoría: Abarrotes</small></p>
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text">Cantidad (L)</span>
+                                    <input type="number" class="form-control cantidad-input" id="cantidad-aceite"
+                                        name="cantidad-aceite" min="0" max="30" value="0" step="0.5" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Producto 4: Menestras -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input producto-checkbox" type="checkbox" value="menestras"
+                                        id="producto-menestras" name="productos[]" data-precio="6.00"
+                                        data-nombre="Menestras">
+                                    <label class="form-check-label fw-bold" for="producto-menestras">
+                                        🫘 Menestras
+                                    </label>
+                                </div>
+                                <div class="imagen-producto mb-2">
+                                    <img src="../../imagenes/menestras.png" alt="Menestras"
+                                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                                </div>
+                                <p class="mb-2"><strong>Precio:</strong> S/ 6.00 por kg</p>
+                                <p class="mb-2"><small class="text-muted">Categoría: Abarrotes</small></p>
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text">Cantidad (kg)</span>
+                                    <input type="number" class="form-control cantidad-input" id="cantidad-menestras"
+                                        name="cantidad-menestras" min="0" max="40" value="0" step="0.5" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Producto 5: Pollo -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input producto-checkbox" type="checkbox" value="pollo"
+                                        id="producto-pollo" name="productos[]" data-precio="8.50" data-nombre="Pollo">
+                                    <label class="form-check-label fw-bold" for="producto-pollo">
+                                        🍗 Pollo
+                                    </label>
+                                </div>
+                                <div class="imagen-producto mb-2">
+                                    <img src="../../imagenes/pollo.png" alt="Pollo"
+                                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                                </div>
+                                <p class="mb-2"><strong>Precio:</strong> S/ 8.50 por kg</p>
+                                <p class="mb-2"><small class="text-muted">Categoría: Carnes</small></p>
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text">Cantidad (kg)</span>
+                                    <input type="number" class="form-control cantidad-input" id="cantidad-pollo"
+                                        name="cantidad-pollo" min="0" max="30" value="0" step="0.5" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Producto 6: Conservas de Atún -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input producto-checkbox" type="checkbox" value="conservas"
+                                        id="producto-conservas" name="productos[]" data-precio="4.20"
+                                        data-nombre="Conservas de Atún">
+                                    <label class="form-check-label fw-bold" for="producto-conservas">
+                                        🥫 Conservas de Atún
+                                    </label>
+                                </div>
+                                <div class="imagen-producto mb-2">
+                                    <img src="../../imagenes/conserva.png" alt="Conservas"
+                                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                                </div>
+                                <p class="mb-2"><strong>Precio:</strong> S/ 4.20 por lata</p>
+                                <p class="mb-2"><small class="text-muted">Categoría: Conservas</small></p>
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text">Cantidad (latas)</span>
+                                    <input type="number" class="form-control cantidad-input" id="cantidad-conservas"
+                                        name="cantidad-conservas" min="0" max="100" value="0" step="1" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESUMEN DE DONACIÓN -->
+            <div class="card bg-light p-4 mb-4">
+                <h5 class="mb-3">📊 Resumen de tu Donación</h5>
+                <div id="resumenDonacion">
+                    <p class="text-muted">Selecciona los productos para ver el resumen</p>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                    <h5 class="mb-0">Total a Donar:</h5>
+                    <h4 class="mb-0 text-success" id="totalDonacion">S/ 0.00</h4>
+                </div>
+            </div>
+
+            <!-- BOTONES DE ACCIÓN -->
+            <div class="d-flex gap-3 justify-content-end">
+                <button type="reset" class="btn btn-secondary btn-lg">
+                    🔄 Limpiar Formulario
+                </button>
+                <button type="submit" class="btn btn-success btn-lg">
+                    🎁 Confirmar Donación
+                </button>
+            </div>
+        </form>
+    </section>
+    </main>
+    </div>
+
+    <!-- MODAL DE CONFIRMACIÓN DE DONACIÓN -->
+    <div class="modal fade" id="modalConfirmacionDonacion" tabindex="-1" aria-labelledby="modalConfirmacionLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="modalConfirmacionLabel">🎁 Confirmación de Donación</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-success">
+                        <h4 class="alert-heading">¡Gracias por tu solidaridad!</h4>
+                        <p>Tu donación ha sido registrada exitosamente y será procesada a la brevedad.</p>
+                    </div>
+
+                    <h6 class="fw-bold mt-4 mb-3">📍 Detalles de la Donación:</h6>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p class="mb-2"><strong>Zona:</strong></p>
+                                    <p id="modalZona" class="text-muted"></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p class="mb-2"><strong>Asociación:</strong></p>
+                                    <p id="modalAsociacion" class="text-muted"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold mb-3">🛒 Productos Donados:</h6>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Cantidad</th>
+                                    <th>Precio Unit.</th>
+                                    <th class="text-end">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="modalProductosLista">
+                            </tbody>
+                            <tfoot>
+                                <tr class="table-success">
+                                    <th colspan="3" class="text-end">TOTAL DONADO:</th>
+                                    <th class="text-end fs-5" id="modalTotal">S/ 0.00</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+                        <strong>📌 Nota:</strong> Tu donación será entregada a la asociación seleccionada en un plazo
+                        máximo de 48 horas.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/formulario_donacion.js"></script>
+</body>
+
+</html>

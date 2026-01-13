@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Solicitar Ayuda - Beneficiario</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<div class="pagina">
+  <nav class="menu">
+    <div class="usuario">
+      <div class="foto">❤</div>
+      <div><p class="name">María López</p><p class="tipo">Beneficiario</p></div>
+    </div>
+    <div class="opciones">
+      <a href="beneficiario_dashboard.html" class="opcion">📈 Dashboard</a>
+      <a href="beneficiario_solicitar.html" class="opcion activa">📝 Solicitar Ayuda</a>
+      <a href="beneficiario_donaciones.html" class="opcion">📦 Donaciones Recibidas</a>
+      <a href="../principal_html/index.html" class="opcion">Cerrar Secion</a>
+    </div>
+  </nav>
+
+  <main class="contenido">
+    <header class="top"><h1>Solicitar Ayuda</h1><div class="linea-naranja"></div></header>
+
+    <div class="secciones">
+      <section class="parte">
+        <div class="caja">
+          <h2 style="color:#4CAF50; margin-bottom:8px;">Nueva Solicitud de Ayuda</h2>
+          <p class="texto-chico" style="margin-bottom:18px;">Completa el formulario para solicitar ayuda alimentaria</p>
+
+          <div class="fila inicio gap">
+            <select class="selector-sol" style="flex:1; padding:12px; border:1px solid #e0e0e0; border-radius:8px;">
+              <option value="">Selecciona un producto</option>
+              <optgroup label="Perecederos">
+                <option>Manzanas</option><option>Papa</option><option>Tomate</option>
+              </optgroup>
+              <optgroup label="No perecederos">
+                <option>Arroz</option><option>Azúcar</option><option>Leche evaporada</option>
+              </optgroup>
+            </select>
+            <button class="boton boton-chico" id="btn-agregar">Agregar</button>
+          </div>
+          <p class="texto-chico" style="margin:8px 0 16px;">Selecciona productos y especifica la cantidad de cada uno</p>
+
+          <div class="separador"></div>
+          <div class="fila inicio wrap" id="lista-productos"></div>
+          <div class="separador"></div>
+
+          <label class="texto-chico" style="display:block; margin-bottom:6px;">Motivo de la Solicitud</label>
+          <textarea id="motivo" rows="5" style="width:100%; padding:12px; border:1px solid #e0e0e0; border-radius:8px;" placeholder="Describe brevemente por qué necesitas esta ayuda..."></textarea>
+
+          <div style="height:16px"></div>
+
+          <label class="texto-chico" style="display:block; margin-bottom:6px;">Urgencia</label>
+          <select id="urgencia" style="width:100%; padding:12px; border:1px solid #e0e0e0; border-radius:8px;">
+            <option value="">Selecciona el nivel de urgencia</option>
+            <option>Baja - Puede esperar</option><option>Media - Dentro de 2 semanas</option><option>Alta - Urgente</option>
+          </select>
+
+          <div style="height:18px"></div>
+          <button class="boton" id="btn-enviar">Enviar Solicitud</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+  const sel = document.querySelector('.selector-sol');
+  const lista = document.querySelector('#lista-productos');
+  document.querySelector('#btn-agregar').addEventListener('click', () => {
+    if(!sel.value) return;
+    const item = document.createElement('div');
+    item.className = 'producto-item';
+    item.style = 'display:flex; align-items:center; gap:8px; margin:6px 6px 6px 0; padding:8px; border:1px solid #e9e9e9; border-radius:8px; background:#fff;';
+
+    const nombre = document.createElement('div');
+    nombre.textContent = sel.value;
+    nombre.style = 'flex:1; font-weight:600;';
+
+    const cantidad = document.createElement('input');
+    cantidad.type = 'number';
+    cantidad.min = '1';
+    cantidad.value = '1';
+    cantidad.style = 'width:90px; padding:6px; border:1px solid #ddd; border-radius:6px;';
+
+    const quitar = document.createElement('button');
+    quitar.type = 'button';
+    quitar.textContent = 'Quitar';
+    quitar.className = 'boton boton-chico';
+    quitar.addEventListener('click', () => item.remove());
+
+    item.appendChild(nombre);
+    item.appendChild(cantidad);
+    item.appendChild(quitar);
+
+    lista.appendChild(item);
+    sel.value = '';
+  });
+
+  // Enviar solicitud: guarda en localStorage y redirige al dashboard
+  document.querySelector('#btn-enviar').addEventListener('click', () => {
+    const productosEls = Array.from(document.querySelectorAll('#lista-productos .producto-item'));
+    if(productosEls.length === 0) {
+      alert('Añade al menos un producto a la solicitud.');
+      return;
+    }
+
+    const productos = productosEls.map(el => {
+      const nombre = el.querySelector('div').textContent.trim();
+      const cantidad = Number(el.querySelector('input').value) || 1;
+      return { nombre, cantidad };
+    });
+
+    const motivo = document.querySelector('#motivo').value.trim();
+    const urgencia = document.querySelector('#urgencia').value || 'No especificado';
+
+    const nueva = {
+      id: 'sol-' + Date.now(),
+      fecha: new Date().toISOString(),
+      productos,
+      motivo,
+      urgencia,
+      estado: 'En proceso',
+      progreso: 0
+    };
+
+    const key = 'solicitudes_beneficiario';
+    const existentes = JSON.parse(localStorage.getItem(key) || '[]');
+    existentes.unshift(nueva);
+    localStorage.setItem(key, JSON.stringify(existentes));
+
+    // Redirigir al dashboard para ver la solicitud añadida
+    window.location.href = 'beneficiario_dashboard.html';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - Beneficiario</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/principal_styles.css">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body class="bg-light">
+  <div class="d-flex">
+    <nav class="sidebar" style="width: 260px; flex-shrink: 0;">
+      <div class="usuario">
+        <div class="d-flex align-items-center">
+          <div class="usuario-avatar">❤</div>
+          <div>
+            <p class="usuario-nombre mb-0">María López</p>
+            <p class="usuario-tipo mb-0">Beneficiario</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="opciones">
+        <a href="beneficiario_dashboard.html" class="opcion">📈 Dashboard</a>
+        <a href="beneficiario_solicitar.html" class="opcion">📝 Solicitar Ayuda</a>
+        <a href="beneficiario_donaciones.html" class="opcion">📦 Donaciones Recibidas</a>
+        <a href="../principal_html/index.html" class="opcion">🚪 Cerrar Sesión</a>
+      </div>
+
+      <button class="btn-salir"><a href="../principal_html/index.html" style="text-decoration: none; color: #4CAF50;">🚪 Cerrar Sesión</a></button>
+    </nav>
+
+    <main class="contenido p-4">
+      <div class="titulo-seccion mb-4">
+        <h1>Dashboard</h1>
+        <div class="linea-verde"></div>
+      </div>
+
+      <div class="secciones">
+        <div class="row mb-4 g-3 numeros">
+          <div class="col-lg-4 col-md-6">
+            <div class="card card-estadistica h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h6 class="mb-0 text-muted">Solicitudes Pendientes</h6>
+                  <span class="fs-5">⚠️</span>
+                </div>
+                <div id="count-pendientes" class="valor fs-3 fw-bold mb-2">3</div>
+                <p class="mb-0 small text-muted">Aún en proceso</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="card card-estadistica h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h6 class="mb-0 text-muted">Solicitudes Aprobadas</h6>
+                  <span class="fs-5">🗂️</span>
+                </div>
+                <div id="count-aprobadas" class="valor fs-3 fw-bold mb-2">1</div>
+                <p class="mb-0 small text-muted">Entregadas recientemente</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="card card-estadistica h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h6 class="mb-0 text-muted">Donaciones Recibidas</h6>
+                  <span class="fs-5">📦</span>
+                </div>
+                <div id="count-donaciones" class="valor fs-3 fw-bold mb-2">8</div>
+                <p class="mb-0 small text-muted">Últimos 15 días</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="mb-4">
+          <div class="titulo-seccion mb-3">
+            <h2>Mis Solicitudes</h2>
+            <div class="linea-verde"></div>
+          </div>
+
+          <div class="row g-3" id="mis-solicitudes">
+            <!-- Las solicitudes serán renderizadas aquí vía JavaScript -->
+          </div>
+        </section>
+
+        <section>
+          <div class="titulo-seccion mb-3">
+            <h2>Donaciones Recientes</h2>
+            <div class="linea-verde"></div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-lg-4">
+              <div class="card tarjeta-donacion h-100">
+                <div class="row g-0">
+                  <div class="col-4"><img src="https://s03.s3c.es/imag/_v0/2120x1157/1/1/0/1200x655_Alimentos-no-perecederos-mas-comunes.jpg" class="img-fluid rounded-start" alt=""></div>
+                  <div class="col-8">
+                    <div class="card-body">
+                      <div class="d-flex justify-content-between align-items-start"><h5 class="card-title mb-1">Arroz</h5><span class="etiqueta verde">No perecedero</span></div>
+                      <p class="mb-1 small text-muted">Donante: Juan Pérez • 15 kg</p>
+                      <p class="mb-0 text-muted small">12 Oct 2025</p>
+                      <div class="mt-2"><span class="estado entregado">Recibido</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="card tarjeta-donacion h-100">
+                <div class="row g-0">
+                  <div class="col-4"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEY49uhDNAd5PKyrYRVuxOjXndSnPboWQVDQ&s" class="img-fluid rounded-start" alt=""></div>
+                  <div class="col-8">
+                    <div class="card-body">
+                      <div class="d-flex justify-content-between align-items-start"><h5 class="card-title mb-1">Manzanas</h5><span class="etiqueta roja">Perecedero</span></div>
+                      <p class="mb-1 small text-muted">Donante: María González • 10 kg</p>
+                      <p class="mb-0 text-muted small">10 Oct 2025</p>
+                      <div class="mt-2"><span class="estado entregado">Recibido</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="card tarjeta-donacion h-100">
+                <div class="row g-0">
+                  <div class="col-4"><img src="https://s03.s3c.es/imag/_v0/2120x1157/1/1/0/1200x655_Alimentos-no-perecederos-mas-comunes.jpg" class="img-fluid rounded-start" alt=""></div>
+                  <div class="col-8">
+                    <div class="card-body">
+                      <div class="d-flex justify-content-between align-items-start"><h5 class="card-title mb-1">Leche evaporada</h5><span class="etiqueta verde">No perecedero</span></div>
+                      <p class="mb-1 small text-muted">Donante: Carlos Ruiz • 12 unid.</p>
+                      <p class="mb-0 text-muted small">08 Oct 2025</p>
+                      <div class="mt-2"><span class="estado entregado">Recibido</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script>
+    // Cargar solicitudes desde localStorage y renderizar
+    (function(){
+      const key = 'solicitudes_beneficiario';
+      const data = JSON.parse(localStorage.getItem(key) || '[]');
+
+      const cont = document.getElementById('mis-solicitudes');
+      const countPend = document.getElementById('count-pendientes');
+      const countAprob = document.getElementById('count-aprobadas');
+      const countDon = document.getElementById('count-donaciones');
+
+      function formatDate(iso){
+        try{ const d = new Date(iso); return d.toLocaleDateString(); }catch(e){return iso;}
+      }
+
+      function render(){
+        cont.innerHTML = '';
+        if(!data || data.length === 0){
+          cont.innerHTML = '<div class="col-12"><div class="alert alert-secondary">No hay solicitudes registradas aún.</div></div>';
+        } else {
+          data.forEach(s => {
+            const col = document.createElement('div');
+            col.className = 'col-lg-4';
+
+            const card = document.createElement('div');
+            card.className = 'card tarjeta-solicitud h-100';
+            const body = document.createElement('div');
+            body.className = 'card-body';
+
+            const titulo = document.createElement('div');
+            titulo.className = 'd-flex align-items-center mb-2';
+            titulo.innerHTML = '<div class="chip chip-azul me-2">❤</div><strong>Solicitud — Fecha: ' + formatDate(s.fecha) + '</strong>';
+            body.appendChild(titulo);
+
+            const p = document.createElement('p'); p.className='small text-muted mb-2'; p.textContent = 'Productos Solicitados'; body.appendChild(p);
+
+            s.productos.forEach(prod => {
+              const div = document.createElement('div'); div.className='mb-2';
+              div.innerHTML = '<strong>' + prod.nombre + '</strong><div class="texto-muy-chico">' + prod.cantidad + ' unidad(es)</div>';
+              body.appendChild(div);
+            });
+
+            const progresoWrap = document.createElement('div'); progresoWrap.className='d-flex justify-content-between small mb-2';
+            progresoWrap.innerHTML = '<span>Progreso general</span><strong>' + (s.progreso || 0) + '%</strong>';
+            body.appendChild(progresoWrap);
+
+            const progBar = document.createElement('div'); progBar.className='barra-progreso mb-2';
+            progBar.innerHTML = '<div class="fill" style="width:' + (s.progreso || 0) + '%"></div>';
+            body.appendChild(progBar);
+
+            const footer = document.createElement('div'); footer.className='d-flex justify-content-between';
+            const estadoSpan = document.createElement('span'); estadoSpan.className = 'estado ' + (s.estado === 'Entregado' ? 'entregado' : 'en-camino'); estadoSpan.textContent = s.estado;
+            const fechaSpan = document.createElement('span'); fechaSpan.className='texto-muy-chico'; fechaSpan.textContent = formatDate(s.fecha);
+            footer.appendChild(estadoSpan); footer.appendChild(fechaSpan);
+            body.appendChild(footer);
+
+            card.appendChild(body);
+            col.appendChild(card);
+            cont.appendChild(col);
+          });
+        }
+
+        // actualizar contadores
+        const pendientes = data.filter(x => x.estado && x.estado.toLowerCase().includes('proceso')).length;
+        const aprobadas = data.filter(x => x.estado && (x.estado.toLowerCase().includes('entreg') || x.estado.toLowerCase().includes('aprob'))).length;
+        if(countPend) countPend.textContent = pendientes;
+        if(countAprob) countAprob.textContent = aprobadas;
+        // donaciones se mantiene como estaba
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
